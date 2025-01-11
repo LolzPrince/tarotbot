@@ -1,0 +1,628 @@
+{
+  "cards": [
+    {
+      "name": "The Fool",
+      "number": "0",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Fool in a straight position indicates stupidity, regret in the near future, a fatal, ill-considered step due to arrogance, faith in false teachings, following stupid advice. The arcane \"Fool\" indicates that you may commit stupidity or that due to someone else's stupidity or naivety you may find yourself in an unpleasant situation.",
+      "img": "m00.jpg"
+    },
+    {
+      "name": "The Magician",
+      "number": "1",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Magician in a straight position indicates a person with a bright personality, the ability to make an impression, successful and bright. In women's layouts, this card indicates a quick falling in love and the strong influence of a male mentor, lover or friend. In men's layouts, the Magician card indicates the appearance of a rival in love.",
+      "img": "m01.jpg"
+    },
+    {
+      "name": "The High Priestess",
+      "number": "2",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A High Priestess in a straight position indicates mystery, unclear circumstances, coldness and disinterest in a relationship. Perhaps a mysterious painful expectation, closeness, loss of spiritual contact with important and necessary people. This card in men's layouts indicates the search for the perfect love or the coldness of a woman who likes.",
+      "img": "m02.jpg"
+    },
+    {
+      "name": "The Empress",
+      "number": "3",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Empress in a straight position indicates a meeting with a woman, her influence, marital relations for a man, for a woman – a delay in business, household chores or communication with a woman, a mother, early motherhood, prosperity and prosperity in the family.",
+      "img": "m03.jpg"
+    },
+    {
+      "name": "The Emperor",
+      "number": "4",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Emperor in a straight position foreshadows communication with a strong and domineering person, the need to show independence and take on all the responsibilities. Sometimes it's a sign that you can make a difference, but it will take a lot of courage, strength, and patience",
+      "img": "m04.jpg"
+    },
+    {
+      "name": "The Hierophant",
+      "number": "5",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Hierophant in a straight position indicates that soon a spiritual principle will appear in your life, an authoritative person will appear, whose advice is worth listening to. This card can indicate both a religious priest and an elderly, experienced and wise man, an old family friend, a person whose words should be taken seriously.",
+      "img": "m05.jpg"
+    },
+    {
+      "name": "The Lovers",
+      "number": "6",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Lovers in a straight position indicates a love triangle, a choice between a wife (husband) and a lover (lover), but in any case, you will pay more attention to the sensual sphere, falling in love, intimate relationships or new love interests. This card also indicates that a love couple may visit your house.",
+      "img": "m06.jpg"
+    },
+    {
+      "name": "The Chariot",
+      "number": "7",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Chariot in a straight position indicates a rapid development of events, movement, trips and roads, new business prospects or victory. If there was a conflict situation, then this card indicates a quick victory and joyful prospects in business.",
+      "img": "m07.jpg"
+    },
+    {
+      "name": "Strength",
+      "number": "8",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Strength in a straight position indicates strength, the ability to subdue even negative circumstances, curb aggression from others and negative influence from the outside. If this card is present in any scenario, it indicates favorable circumstances, the ability to manage life, high efficiency and the ability to win.",
+      "img": "m08.jpg"
+    },
+    {
+      "name": "The Hermit",
+      "number": "9",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Hermit in a straight position indicates loneliness, withdrawal, and immersion in negative situations or problems. For some people, such a card predicts a long period of loneliness, seclusion and thinking over their actions. Emotions will not be open, because for a while you will lose contact with others and rush to independently explore the troubles and problems in your life.",
+      "img": "m09.jpg"
+    },
+    {
+      "name": "Wheel of Fortune",
+      "number": "10",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Wheel of Fortune in a straight position indicates good fortune, luck in business, and an unexpected chance to improve your life and change circumstances for the better. The card in the straight position foreshadows changes and significant changes in life, travel and a chance to change life for the better, make a career",
+      "img": "m10.jpg"
+    },
+    {
+      "name": "Justice",
+      "number": "11",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Justice in a straight position indicates that someone may sue you or you will have to go to official authorities, courts and authorities yourself. This card indicates that you will have to invoke some kind of law, act fairly, or resolve a conflict situation.",
+      "img": "m11.jpg"
+    },
+    {
+      "name": "The Hanged Man",
+      "number": "12",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Hanged Man in a straight position indicates victimization, forced submission to negative circumstances, unfair accusations, harassment, and negative circumstances in the team. You can't control the situation because too many people are against you and can behave unpredictably and aggressively.",
+      "img": "m12.jpg"
+    },
+    {
+      "name": "Death",
+      "number": "13",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Death in a straight position indicates death as a physical condition. The card often predicts evil fate, fatal and drastic interference of circumstances in ordinary life, negative changes and evil in all forms. Perhaps someone else's death, especially sudden, will completely change the life of the fortune-teller or set the beginning of new changes and events.",
+      "img": "m13.jpg"
+    },
+    {
+      "name": "Temperance",
+      "number": "14",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Temperance in a straight position indicates patience, the ability to harmonize relationships and avoid sharp corners in any situation. If it falls out in the scenario, then you will have to be patient for a while waiting for a favorable resolution – the less interference you show, the better your life will be in the near future.",
+      "img": "m14.jpg"
+    },
+    {
+      "name": "The Devil",
+      "number": "15",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Devil in a straight position indicates openness to vice, temptations, and actions that may turn out to be not only sinful, but also extremely dangerous. If this card falls on a person, then this person has a dark side. This card indicates crime, a secret and very vicious life, any form of evil and aggression, deception, major fraud, drugs, crimes, sexual perversion and any form of evil, aggression and deception that can lead to nothing good.",
+      "img": "m15.jpg"
+    },
+    {
+      "name": "The Tower",
+      "number": "16",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Tower in a straight position indicates chaos, attempts to keep what is, danger, robbery, extremely difficult living conditions, a sharp, negative and sudden change in circumstances that will not lead to anything good and can cause conflicts and quarrels, impoverished existence and huge losses, both material and mental, associated with the usual order and close people.",
+      "img": "m16.jpg"
+    },
+    {
+      "name": "The Star",
+      "number": "17",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Star in a straight position indicates a rebirth of hope, joyful news and pleasant events that can bring you back to life. Since the astrological sign of this card is Aquarius, then expect unexpected and pleasant events that will bring a lot of joy and unusual impressions, emotions.",
+      "img": "m17.jpg"
+    },
+    {
+      "name": "The Moon",
+      "number": "18",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Moon in a straight position indicates loneliness or an extremely bad time to make plans. For some people, the card indicates that important events will unfold at night or they will have to listen to their dreams and signs that may affect the situation.",
+      "img": "m18.jpg"
+    },
+    {
+      "name": "The Sun",
+      "number": "19",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Sun in a straight position indicates joy, success, happiness and positive changes in life. It portends not only the clarification of a difficult situation, but also new perspectives, both in business and in personal life, reciprocity in feelings, love and trust between others. For some people, the card predicts drastic and positive changes in their lives, mutual love, joy, or the help of a responsible and wealthy patron.",
+      "img": "m19.jpg"
+    },
+    {
+      "name": "Judgement",
+      "number": "20",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A Judgement in a straight position indicates summing up, turning dreams into actions, activity and mutual love, pleasant news and a positive life, but sometimes it expresses fear of change or rejection of everything new and significant that will soon happen in life or has already happened.",
+      "img": "m20.jpg"
+    },
+    {
+      "name": "The World",
+      "number": "21",
+      "arcana": "Major Arcana",
+      "suit": null,
+      "straight_position": "A World in a straight position indicates not only reconciliation of enemies and favorable opportunities for creativity, but also personal happiness, tenderness, mutual love or a feeling of complete freedom and self-sufficiency. Whatever the events around you, the card portends a generous reward for your hard work and the successful completion of any negative or extremely unpleasant situation.",
+      "img": "m21.jpg"
+    },
+    {
+      "name": "Ace of Cups",
+      "number": "1",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Ace of Cups in a straight position indicates happy meetings, events that will bring joy, new successful acquaintances and fruitful deeds, activities that will really bring joy and pleasant emotions, moral and material satisfaction. In general, the card is favorable for any situation, it promises joy, positive emotions and prospects.",
+      "img": "c01.jpg"
+    },
+    {
+      "name": "Two of Cups",
+      "number": "2",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Two of Cups in a straight position indicates that a new direction, impressions, and events will soon appear in your personal life that will be related to love, friendships, or events that will be related to creativity or entertainment. This card promises changes in emotional life and love.",
+      "img": "c02.jpg"
+    },
+    {
+      "name": "Three of Cups",
+      "number": "3",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Three of Cups in a straight position indicates a holiday, an interesting and vibrant meeting with like-minded people, happiness in love, reciprocity in feelings.",
+      "img": "c03.jpg"
+    },
+    {
+      "name": "Four of Cups",
+      "number": "4",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Four of Cups in a straight position indicates depression due to the monotony of events and the inability to change the situation. Such a card portends disappointments, troubles, and problems related to mental devastation, rather than external events. Sometimes the card portends poisoning with substandard products, drunkenness and negative emotions, selfishness and moodiness.",
+      "img": "c04.jpg"
+    },
+    {
+      "name": "Five of Cups",
+      "number": "5",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Five of Cups in a straight position indicates a failure to fulfill a wish, great emotions and tears, negative impressions and emotions, including loneliness and being away from other people.",
+      "img": "c05.jpg"
+    },
+    {
+      "name": "Six of Cups",
+      "number": "6",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Six of Cups in a straight position indicates a favorable development of events, good news, meetings with childhood friends, first love, or a situation that was related to your past.",
+      "img": "c06.jpg"
+    },
+    {
+      "name": "Seven of Cups",
+      "number": "7",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Seven of Cups in a straight position indicates an acquaintance with a person who will resurrect your dreams and aspirations, but they may remain castles in the air that will not bring tangible benefits.",
+      "img": "c07.jpg"
+    },
+    {
+      "name": "Eight of Cups",
+      "number": "8",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Eight of Cups in a straight position indicates drastic changes in life, big changes, a trip to another city or even a country.",
+      "img": "c08.jpg"
+    },
+    {
+      "name": "Nine of Cups",
+      "number": "9",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Nine of Cups in a straight position indicates that the situation around you is finally stabilizing and life will bring only positive surprises, good luck and a sense of happiness.",
+      "img": "c09.jpg"
+    },
+    {
+      "name": "Ten of Cups",
+      "number": "10",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Ten of Cups in a straight position indicates the arrival of welcome guests from afar, an engagement, a wedding, a happy and prosperous family life that will bring a lot of sweet emotions and the fulfillment of the lightest and most heartfelt desires.",
+      "img": "c10.jpg"
+    },
+    {
+      "name": "Page of Cups",
+      "number": "11",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Page of Cups in a straight position indicates the receipt of good and pleasant news, happiness, pleasant impressions and emotions that can lead to changes on the personal front and cause a joyful mood.",
+      "img": "c11.jpg"
+    },
+    {
+      "name": "Knight of Cups",
+      "number": "12",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Knight of Cups in a straight position indicates that your attention will be focused on personal relationships and meetings, love and art, and beauty.",
+      "img": "c12.jpg"
+    },
+    {
+      "name": "Queen of Cups",
+      "number": "13",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A Queen of Cups in a straight position indicates happiness, the manifestation of feminine qualities, or the fact that a woman is involved in the situation.",
+      "img": "c13.jpg"
+    },
+    {
+      "name": "King of Cups",
+      "number": "14",
+      "arcana": "Minor Arcana",
+      "suit": "Cups",
+      "straight_position": "A King of Cups in a straight position indicates success, communication with a mature and responsible man who will be distinguished by independence, gentleness and pleasant appearance. The appearance of such a man portends happiness for a woman, help from a man, joy and pleasant impressions, love in adulthood and success in business.",
+      "img": "c14.jpg"
+    },
+    {
+      "name": "Ace of Swords",
+      "number": "1",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Ace of Swords in a straight position indicates that events can occur at night or in winter, if it is a question of fortune-telling for a long time. The card can portend victory, triumph and success, or, on the contrary, a fatal combination of circumstances, mortal danger, shock, fright and accumulation of negativity.",
+      "img": "s01.jpg"
+    },
+    {
+      "name": "Two of Swords",
+      "number": "2",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Two of Swords in a straight position indicates a distance from the team and a group of close people, misunderstanding in the family or forced loneliness, prolonging an unpleasant situation or postponing some action or deed.",
+      "img": "s02.jpg"
+    },
+    {
+      "name": "Three of Swords",
+      "number": "3",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Three of Swords in a straight position indicates distance from a loved one or a group of people, misunderstanding in the family or forced loneliness, prolonging an unpleasant situation or postponing some action or deed.",
+      "img": "s03.jpg"
+    },
+    {
+      "name": "Four of Swords",
+      "number": "4",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Four of Swords in a straight position indicates major problems, that the solution to an unpleasant issue is still ahead and there is no need to rush to conclusions, since the time for activity has not yet come.",
+      "img": "s04.jpg"
+    },
+    {
+      "name": "Five of Swords",
+      "number": "5",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Five of Swords in a straight position indicates major troubles, scandals and quarrels, a negative combination of circumstances, revenge, cunning and treachery, which cannot lead to anything good and will aggravate the relationship between you and others. There may be intrigues of enemies and revenge.",
+      "img": "s05.jpg"
+    },
+    {
+      "name": "Six of Swords",
+      "number": "6",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Six of Swords in a straight position indicates separation from loved ones and a forced decision that will force you to move to another city, or even a country. In some cases, the map indicates threats, epidemics, and other reasons that may force you to change your place of residence.",
+      "img": "s06.jpg"
+    },
+    {
+      "name": "Seven of Swords",
+      "number": "7",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Seven of Swords in a straight position indicates major trouble and that people close to you may turn out to be insincere with you and that someone is hiding important information from you or trying to harm you and commit some kind of meanness, cunning. The card warns about possible fraud, as well as about insincerity and falsehood on the part of others.",
+      "img": "s07.jpg"
+    },
+    {
+      "name": "Eight of Swords",
+      "number": "8",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Eight of Swords in a straight position indicates lack of freedom, gray days in which it will be difficult for you to do what you originally planned, troubles and great worries due to the inability to make a choice and free yourself from an unpleasant situation and worries. The card indicates forced submission to people or circumstances, ill will, and slavish submission.",
+      "img": "s08.jpg"
+    },
+    {
+      "name": "Nine of Swords",
+      "number": "9",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Nine of Swords in a straight position indicates the ambiguity of the situation, great worries, sufferings and losses that can turn against you or negatively affect your mood and well-being.",
+      "img": "s09.jpg"
+    },
+    {
+      "name": "Ten of Swords",
+      "number": "10",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Ten of Swords in a straight position indicates not only physical death, although not always, but also the inevitable collapse of an enterprise, business or relationship, heavy losses and losses that you will experience for a very long time and hard.",
+      "img": "s10.jpg"
+    },
+    {
+      "name": "Page of Swords",
+      "number": "11",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Page of Swords in a straight position indicates unpleasant news, conflicts, swearing and many other things that can spoil your mood.",
+      "img": "s11.jpg"
+    },
+    {
+      "name": "Knight of Swords",
+      "number": "12",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Knight of Swords in a straight position indicates unpleasant news, quarrels, rapid developments, and the receipt of shocking information that can create a sense of anxiety, danger, and fear. The card can portend not only unpleasant news, but also a sudden intrusion, a hunch that can negatively affect your mood and completely change your plans for the future.",
+      "img": "s12.jpg"
+    },
+    {
+      "name": "Queen of Swords",
+      "number": "13",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A Queen of Swords in a straight position indicates negative female influence, intrigues and the approach of trouble, serious danger to life. The card says that a friend, a peer, or a close woman can be aggressive and harm a fortune-teller, and do it very subtly and cunningly so that it is difficult to even suspect her of something bad.",
+      "img": "s13.jpg"
+    },
+    {
+      "name": "King of Swords",
+      "number": "14",
+      "arcana": "Minor Arcana",
+      "suit": "Swords",
+      "straight_position": "A King of Swords in a straight position points to a man with black hair and eyes, a cold and calculating man for whom nothing is sacred and who may be involved in crime, dangerous or illegal activities, to make destinies and behave cruelly.",
+      "img": "s14.jpg"
+    },
+    {
+      "name": "Ace of Wands",
+      "number": "1",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Ace of Wands in a straight position indicates new ideas, a reward for hard work, the beginning of a new business or achievement in life, a transition from reflection to concrete actions, a chance to achieve influence, rewards and wealth in your life. The card indicates favorable opportunities for success, starting a new business, or breaking up with the past.",
+      "img": "w01.jpg"
+    },
+    {
+      "name": "Two of Wands",
+      "number": "2",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Two of Wands in a straight position indicates an assessment of your reserves or new opportunities. She talks about doubts, unhurried actions, or the emergence of new ideas, aspirations, and tasks that may benefit the fortune-teller in the future or turn out to be necessary and useful. The card indicates a pause in business, consideration of new opportunities, indecision, worries and doubts about his ability to finish what he started and realize his dream.",
+      "img": "w02.jpg"
+    },
+    {
+      "name": "Three of Wands",
+      "number": "3",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Three of Wands in a straight position indicates active activities, work, and employment. This is one of the most favorable cards that predict material gain through hard work, hard work, and perseverance. And, although there will be no quick results, you will be able to earn well and create the necessary financial level for yourself, while being active will give quick results.",
+      "img": "w03.jpg"
+    },
+    {
+      "name": "Four of Wands",
+      "number": "4",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Four of Wands in a straight position indicates a change of residence or the arrival of dear people. For some people, such a card predicts a wedding, an improvement in their financial situation, enjoyment and happy moments with their loved ones. In an upright position, such a card portends a serene existence and the enjoyment of well-deserved rest, love and tenderness of loved ones.",
+      "img": "w04.jpg"
+    },
+    {
+      "name": "Five of Wands",
+      "number": "5",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Five of Wands in a straight position indicates an inevitable struggle, a clash of interests and the need to defend one's rights and one's own place in the sun.",
+      "img": "w05.jpg"
+    },
+    {
+      "name": "Six of Wands",
+      "number": "6",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Six of Wands in a straight position indicates victory, triumph, reward for hard work and defending one's own opinion, respect from others. In any case, it portends the winning of a case, an argument, a victory and pleasant news that will bring you a lot of joy and a sense of long-awaited relief, pleasant meetings and the location of pleasant and friendly people.",
+      "img": "w06.jpg"
+    },
+    {
+      "name": "Seven of Wands",
+      "number": "7",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Seven of Wands in a straight position indicates the need for change, activity and the manifestation of strong-willed qualities. It is possible that you no longer have the strength to endure trouble, so you should show activity, character and try to cope with all the troubles and problems on your own, even if you have to get into extremely unpleasant circumstances or fight to achieve your goal.",
+      "img": "w07.jpg"
+    },
+    {
+      "name": "Eight of Wands",
+      "number": "8",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Eight of Wands in a straight position indicates joy, happiness, inspiration and pleasant events. Sometimes the card indicates that something is in the air, but has not yet manifested or made itself felt. This card predicts a rapid and rapid development of events, favorable changes in life, pleasant moments and much more, so that those who are bored in the near future will not be bored.",
+      "img": "w08.jpg"
+    },
+    {
+      "name": "Nine of Wands",
+      "number": "9",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Nine of Wands in a straight position indicates a surge of strength, great opportunities, and an appreciation of one's achievements. Sometimes she talks about the accumulation of reserves, wealth and achievements, a halt in personal and professional growth, when a person decides that he no longer needs new changes in life and he has achieved enough in his activities. Sometimes the card indicates a favorable development of events, however, due to distrust and suspicion, you may miss the chance.",
+      "img": "w09.jpg"
+    },
+    {
+      "name": "Ten of Wands",
+      "number": "10",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Ten of Wands in a straight position indicates a huge amount of work, activities contrary to common sense, slave labor, exploitation or excessive study, social activities contrary to health. This card portends excessive stress, great worries and troubles. It can be a lot of thankless work, significant losses, betrayal or danger from fire.",
+      "img": "w10.jpg"
+    },
+    {
+      "name": "Page of Wands",
+      "number": "11",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Page of Wands in a straight position indicates a returning to some business or idea that you previously failed to complete.",
+      "img": "w11.jpg"
+    },
+    {
+      "name": "Knight of Wands",
+      "number": "12",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Knight of Wands in a straight position indicates that you are too fussy and nervous to get what you want, it is possible that the result will not be achieved yet, so try to show your best qualities, including patience, and do not wait for the quick execution of your plans.",
+      "img": "w12.jpg"
+    },
+    {
+      "name": "Queen of Wands",
+      "number": "13",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A Queen of Wands in a straight position indicates maturity, gaining wisdom, experience, and self-confidence, which helps to make the right actions and decisions.",
+      "img": "w13.jpg"
+    },
+    {
+      "name": "King of Wands",
+      "number": "14",
+      "arcana": "Minor Arcana",
+      "suit": "Wands",
+      "straight_position": "A King of Wands in a straight position indicates maturity, gaining wisdom, experience, self-confidence, which helps to make the right actions and decisions, and developing leadership skills.",
+      "img": "w14.jpg"
+    },
+    {
+      "name": "Ace of Pentacles",
+      "number": "1",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Ace of Pentacles in a straight position indicates a win, a victory in a competition with cash prizes, an unexpected opportunity to get rich and a chance to increase your income – it can be an inheritance, a win, and an idea that can bring a lot of profit and pleasant emotions in the future, so the card portends significant transformations in the material sphere.",
+      "img": "p01.jpg"
+    },
+    {
+      "name": "Two of Pentacles",
+      "number": "2",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Two of Pentacles in a straight position indicates a slow but steady improvement in circumstances, especially financially, although in some cases the card indicates several things at once that you will try to do. This map may indicate that changes are near, but there is a period of instability ahead.",
+      "img": "p02.jpg"
+    },
+    {
+      "name": "Three of Pentacles",
+      "number": "3",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Three of Pentacles in a straight position indicates the end of a period of failure and a quick receipt of money, an improvement in relationships with others, and in some cases, an addition to the family.",
+      "img": "p03.jpg"
+    },
+    {
+      "name": "Four of Pentacles",
+      "number": "4",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Four of Pentacles in a straight position indicates quarrels over money, pettiness, and trouble.",
+      "img": "p04.jpg"
+    },
+    {
+      "name": "Five of Pentacles",
+      "number": "5",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Four of Pentacles in a straight position indicates significant material losses, forced subordination, slavery, debts, lack of financial reserves and accumulation, a disaster that can cause a person to lose everything he has.",
+      "img": "p05.jpg"
+    },
+    {
+      "name": "Six of Pentacles",
+      "number": "6",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Four of Pentacles in a straight position indicates stabilization in the material sphere, receiving money, stability and prosperity, which will help you feel free and spend money on what is really interesting and important, both for the fortune-teller and for his business, but this will happen with the help of a generous person who will help in everything.",
+      "img": "p06.jpg"
+    },
+    {
+      "name": "Seven of Pentacles",
+      "number": "7",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Seven of Pentacles in a straight position indicates significant material losses, forced subordination, dissatisfaction with the result of their work, debts, lack of financial reserves and accumulation, trouble that can make a person lose everything he has.",
+      "img": "p07.jpg"
+    },
+    {
+      "name": "Eight of Pentacles",
+      "number": "8",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Eight of Pentacles in a straight position indicates patience, ingenuity and great diligence, the opportunity to work for yourself, the first independent successes in business and many interesting events in life.",
+      "img": "p08.jpg"
+    },
+    {
+      "name": "Nine of Pentacles",
+      "number": "9",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Nine of Pentacles in a straight position indicates luxury, achievement and satisfaction with one's standard of living, stability and well-being, absence of material problems and troubles, prosperity.",
+      "img": "p09.jpg"
+    },
+    {
+      "name": "Ten of Pentacles",
+      "number": "10",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Ten of Pentacles in a straight position indicates luxury, achievements and satisfaction with one's level of the material side of life, stability and complete absence of material problems and troubles, prosperity.",
+      "img": "p10.jpg"
+    },
+    {
+      "name": "Page of Pentacles",
+      "number": "11",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Page of Pentacles in a straight position indicates curiosity, ingenuity and great diligence, the opportunity to work for oneself, the first independent successes in business and many interesting events in life.",
+      "img": "p11.jpg"
+    },
+    {
+      "name": "Knight of Pentacles",
+      "number": "12",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Knight of Pentacles in a straight position indicates patience, ingenuity and great diligence, the opportunity to work for yourself, the first independent successes in business and many interesting events in life.",
+      "img": "p12.jpg"
+    },
+    {
+      "name": "Queen of Pentacles",
+      "number": "13",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A Queen of Pentacles in a straight position indicates reasonableness, rationality, but in some cases indicates a selfish interest on the part of a woman and a desire for a career, material prosperity and benefits. The card also indicates the appearance of a rational relative or friend.",
+      "img": "p13.jpg"
+    },
+    {
+      "name": "King of Pentacles",
+      "number": "14",
+      "arcana": "Minor Arcana",
+      "suit": "Pentacles",
+      "straight_position": "A King of Pentacles in a straight position indicates the appearance of a secular lion, a seducer in a woman's life, who will captivate her with his financial capabilities and strength of character. For men, such a card portends new business prospects and communication with a dandy and a poseur.",
+      "img": "p14.jpg"
+    }
+  ]
+}
