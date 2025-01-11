@@ -42,4 +42,4 @@ def get_horoscope(date: str, zodiac_sign: int):
         reply = get_horoscope_by_week(zodiac_sign)
     elif date == "month":
         reply = get_horoscope_by_month(zodiac_sign)
-    return f"*Гороскоп для знака зодиака {ZODIAC_SIGNS[int(zodiac_sign)]}*\n\n{translate_text(reply, "ru")}"
+    return f"*Гороскоп для знака зодиака {ZODIAC_SIGNS[int(zodiac_sign)]}*\n\n{translate_text(reply, 'ru')}"

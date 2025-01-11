@@ -14,7 +14,7 @@ from tarot import get_card_layout, chatgpt
 from functions import clear_chat_messages
 from horoscope import get_horoscope
 from messages import *
-from admin import add_user, get_static
+from admin import add_user, get_static, scheduler
 from filters import IsAdmin, tarot_limit
 
 bot = Bot("7964631138:AAHwGIQ5Fy7ajr1nvFmZLfmnUP1pLNSh-7Y", default=DefaultBotProperties(parse_mode=ParseMode.HTML))
@@ -133,8 +133,14 @@ async def horoscope_date(callback_query, state: FSMContext):
     await state.clear()
 
 
+async def on_startup():
+    # Запускаем планировщик
+    await asyncio.create_task(scheduler())
+
+
 async def main():
-    await dp.start_polling(bot)
+
+    await dp.start_polling(bot, on_startup=on_startup)
 
 
 if __name__ == "__main__":

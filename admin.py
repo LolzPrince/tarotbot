@@ -1,3 +1,7 @@
+import asyncio
+
+import schedule
+
 from user import User
 
 users = User("data.db")
@@ -17,5 +21,24 @@ def get_limit(user_id: int):
     return users.get_user(user_id)[-1]
 
 
-def set_limit(user_id: int, limit: int):
+async def set_limit(user_id: int, limit: int):
     users.update_limit(user_id, limit)
+
+
+async def reset_limits():
+    while True:
+        users.reset_limit()
+        # Здесь добавьте вашу логику для сброса лимитов
+        print("Сброс лимитов выполнен.")
+
+        # Ожидание 24 часа (86400 секунд)
+        await asyncio.sleep(86400)
+
+
+async def scheduler():
+    # Запланируем выполнение функции reset_limits каждые 24 часа
+    schedule.every(24).hours.do(reset_limits)
+
+    while True:
+        await schedule.run_pending()
+        await asyncio.sleep(1)  # Проверяем расписание каждую секунду

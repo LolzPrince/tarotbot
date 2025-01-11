@@ -45,7 +45,7 @@ async def chatgpt(ask, card_layout):
     cards_text = ";\n".join(cards_descriptions)
 
     prompt = (
-        f"A visitor has come to you for a tarot reading regarding the question: '{translate_text(ask, "en")}'.\n\n"
+        f"A visitor has come to you for a tarot reading regarding the question: '{translate_text(ask, 'en')}'.\n\n"
         f"The reading consists of three cards with the following meanings:\n\n"
         f"{cards_text}\n\n"
         f"Please provide a comprehensive interpretation of this spread in the context of the visitor's question. "
@@ -64,7 +64,7 @@ async def chatgpt(ask, card_layout):
     formatted_reply = (
         f"*Таро Расклад*\n\n"
         f"*Вопрос:* {ask}\n\n"
-        f"*Интерпретация:*\n{translate_text(final_answer, "ru")}"
+        f"*Интерпретация:*\n{translate_text(final_answer, 'ru')}"
     )
     # translate_text(final_answer, "ru")
 
