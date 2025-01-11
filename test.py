@@ -17,7 +17,7 @@ from messages import *
 from admin import add_user, get_static
 from filters import IsAdmin, tarot_limit
 
-bot = Bot("", default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+bot = Bot("7964631138:AAHwGIQ5Fy7ajr1nvFmZLfmnUP1pLNSh-7Y", default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher()
 
 
