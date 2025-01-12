@@ -14,11 +14,13 @@ from tarot import get_card_layout, chatgpt
 from functions import clear_chat_messages
 from horoscope import get_horoscope
 from messages import *
-from admin import add_user, get_static, scheduler
+from admin import add_user, get_static, scheduler, ADMINS
 from filters import IsAdmin, tarot_limit
+from middleware import MessageCounterMiddleware
 
 bot = Bot("7964631138:AAHwGIQ5Fy7ajr1nvFmZLfmnUP1pLNSh-7Y", default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher()
+dp.message.middleware(MessageCounterMiddleware())
 
 
 class QuestionTarot(StatesGroup):
@@ -33,14 +35,17 @@ class Horoscope(StatesGroup):
 
 
 @dp.message(Command("static"), IsAdmin())
-async def static(message: Message):
-    await message.answer(get_static())
+async def static(message: Message, data):
+    message_count = data.get("message_count", 0)
+    await message.answer(get_static(message_count=message_count))
 
 
 @dp.message(Command("start"))
 async def start(message: Message):
     await message.answer(menu_text, reply_markup=start_keyboard)
     add_user(message.from_user.id, message.from_user.username, message.from_user.full_name)
+    await bot.send_message(ADMINS[0],
+    f"🎉 Пользователь {message.from_user.username} ({message.from_user.full_name}) присоединился к боту")
 
 
 @dp.callback_query(F.data == "taro")

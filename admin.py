@@ -5,6 +5,7 @@ import schedule
 from user import User
 
 users = User("data.db")
+ADMINS = [1448735524]
 
 
 def add_user(user_id: int, link: str, full_name: str):
@@ -13,8 +14,10 @@ def add_user(user_id: int, link: str, full_name: str):
         users.add_user(user_id, link, full_name)
 
 
-def get_static():
-    return f"📈 Статистика\n\n👤 Количество пользователей: {len(users.all_users())}"
+def get_static(message_count: int):
+    return (f"📈 Статистика\n\n"
+            f"👤 Количество пользователей: {len(users.all_users())}"
+            f"\n📝 Количество сообщений: {message_count}")
 
 
 def get_limit(user_id: int):
