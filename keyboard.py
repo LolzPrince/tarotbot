@@ -4,7 +4,8 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 start_keyboard = InlineKeyboardMarkup(
     inline_keyboard=[
         [InlineKeyboardButton(text="🃏 Расклад Таро 🃏", callback_data="taro")],
-        [InlineKeyboardButton(text="⭐️ Гороскоп ⭐️", callback_data="horoscope")]
+        [InlineKeyboardButton(text="⭐️ Гороскоп ⭐️", callback_data="horoscope")],
+        [InlineKeyboardButton(text="💬 Оставить отзыв 💬️", callback_data="feedback")]
     ])
 
 
@@ -46,6 +47,14 @@ horoscope_date_keyboard = InlineKeyboardMarkup(
         [
             InlineKeyboardButton(text="На неделю", callback_data="horoscope_date_week"),
             InlineKeyboardButton(text="На месяц", callback_data="horoscope_date_month")
+        ]
+    ]
+)
+
+stoper_keyboard = InlineKeyboardMarkup(
+    inline_keyboard=[
+        [
+            InlineKeyboardButton(text="🛑 Отменить", callback_data="stoper")
         ]
     ]
 )
