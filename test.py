@@ -5,19 +5,19 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.filters import Command
 from aiogram import F
-from aiogram.types import Message, BufferedInputFile, ReplyKeyboardRemove, InputMediaPhoto
+from aiogram.types import Message, BufferedInputFile, ReplyKeyboardRemove, InputMediaPhoto, FSInputFile
 from keyboard import *
 from aiogram.filters.state import State, StatesGroup, StateFilter
 from aiogram.fsm.context import FSMContext
-from image_generator import generate_tarot_image
-from tarot import get_card_layout, chatgpt
+from image_generator import generate_tarot_image, rotate_image_180
+from tarot import get_card_layout, chatgpt, get_random_card
 from functions import clear_chat_messages
 from horoscope import get_horoscope
 from messages import *
 from admin import add_user, users_list, get_static, scheduler, ADMINS, CHATS
 from filters import IsAdmin, tarot_limit
 
-bot = Bot("7964631138:AAHwGIQ5Fy7ajr1nvFmZLfmnUP1pLNSh-7Y", default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+bot = Bot("7334549823:AAEnAQvKGPUxxa6NzbMAD-WcYYglhV9erq4", default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher()
 dp.message.filter(F.chat.type == "private")
 
@@ -148,7 +148,7 @@ async def open_card(callback_query, state: FSMContext):
 
     # Получаем номер карты из callback_query.data
     card_number = int(callback_query.data[-1])  # Преобразуем символ в число
-    selected_cards = [deck[i]["card"]["img"] for i in range(card_number)]  # Формируем список изображений
+    selected_cards = [deck[i] for i in range(card_number)]  # Формируем список изображений
 
     # Генерируем изображение из выбранных карт
     media = BufferedInputFile(generate_tarot_image(selected_cards), filename="tarot_cards.jpg")
@@ -205,6 +205,20 @@ async def horoscope_date(callback_query, state: FSMContext):
                                         parse_mode="Markdown")
     await callback_query.message.answer(menu_text, reply_markup=start_keyboard)
     await state.clear()
+
+
+@dp.callback_query(F.data == "quick_solution")
+async def quick_solution(callback_query):
+    card = get_random_card()
+    await clear_chat_messages(callback_query.message.chat.id, callback_query.message.message_id, bot)
+    if card["position"]:
+        await callback_query.message.answer_photo(FSInputFile(f"./cards/{card['card']['img']}"),
+                                                  caption=card["card"]["straight_quick_solution"])
+    else:
+        await callback_query.message.answer_photo(
+            BufferedInputFile(rotate_image_180(f"./cards/{card['card']['img']}"), filename="tarot_card.jpg"),
+            caption=card["card"]["inverted_quick_solution"])
+    await callback_query.message.answer(menu_text, reply_markup=start_keyboard)
 
 
 async def on_startup():

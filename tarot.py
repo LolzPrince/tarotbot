@@ -1,13 +1,13 @@
 import json
 
 import g4f
-from random import randint
+from random import randint, random
 
 from translate import translate_text
 
 
 def tarot_deck():
-    with open('tarot-cards.json') as f:
+    with open('tarot-cards.json', encoding='utf-8') as f:
         data = json.load(f)
     deck = data['cards']
     return deck
@@ -16,11 +16,13 @@ def tarot_deck():
 def get_random_card():
     deck = tarot_deck()
     card_id = randint(0, len(deck) - 1)
+    rand = random() < 0.9
     card_obj = {
         "id": card_id,
-        "card": deck[card_id]
+        "card": deck[card_id],
+        "position": rand,
+        "position_name": 'Straight position' if rand else 'Inverted position'
     }
-    # print(deck[card_id]["description"])  # Log the card description
     return card_obj
 
 
@@ -41,15 +43,23 @@ async def chatgpt(ask, card_layout):
     top_p = 1
 
     # Подготовка текста промта с описаниями карт и вопросом пользователя
-    cards_descriptions = [f"{i + 1} карта: '{card['card']['straight_position']}'" for i, card in enumerate(card_layout)]
+    cards_descriptions = [(f"{i + 1} card: '{card['card']['name']}'"
+                           f"({card['position_name']})")
+                          for i, card in enumerate(card_layout)]
     cards_text = ";\n".join(cards_descriptions)
+    print(cards_descriptions)
 
     prompt = (
         f"A visitor has come to you for a tarot reading regarding the question: '{translate_text(ask, 'en')}'.\n\n"
-        f"The reading consists of three cards with the following meanings:\n\n"
+        f"The reading consists of three cards with the following names:\n\n"
         f"{cards_text}\n\n"
-        f"Please provide a comprehensive interpretation of this spread in the context of the visitor's question. "
+        f"Please make a complete interpretation of the tarot card layout in accordance with the"
+        f" context and topic of the user's question, since you are a fortune teller."
+        "Don't forget to keep track of the position of the card, as it has a different meaning for inverted cards."
         f"Respond directly to the visitor without speaking in the third person."
+        f"Do not ask questions or engage in dialogue; provide a clear and concise answer only."
+        f"Be careful with the names of the cards,"
+        f" better put them in quotation marks and write them in the nominative case."
     )
 
     # Получение финального ответа от модели

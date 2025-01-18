@@ -24,7 +24,7 @@ def get_static(data=dict):
     return (f"📈 Статистика\n\n"
             f"👤 Количество пользователей: {len(users.all_users())}"
             f"\n🃏 Запросов на таро: {data['tarot_call_count']}"
-            f"\n⭐️ Запросов на гороскоп: {data["horoscope_call_count"]}")
+            f"\n⭐️ Запросов на гороскоп: {data['horoscope_call_count']}")
 
 
 def get_limit(user_id: int):

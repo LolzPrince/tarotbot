@@ -5,6 +5,7 @@ start_keyboard = InlineKeyboardMarkup(
     inline_keyboard=[
         [InlineKeyboardButton(text="🃏 Расклад Таро 🃏", callback_data="taro")],
         [InlineKeyboardButton(text="⭐️ Гороскоп ⭐️", callback_data="horoscope")],
+        [InlineKeyboardButton(text="👍 Да/Нет 👎", callback_data="quick_solution")],
         [InlineKeyboardButton(text="💬 Оставить отзыв 💬️", callback_data="feedback")]
     ])
 
