@@ -17,12 +17,13 @@ from messages import *
 from admin import add_user, users_list, get_static, scheduler, ADMINS, CHATS
 from filters import IsAdmin, tarot_limit
 
-bot = Bot("7334549823:AAEnAQvKGPUxxa6NzbMAD-WcYYglhV9erq4", default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+bot = Bot("7964631138:AAHwGIQ5Fy7ajr1nvFmZLfmnUP1pLNSh-7Y", default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher()
 dp.message.filter(F.chat.type == "private")
 
 horoscope_call_count = 0
 tarot_call_count = 0
+quick_solution_call_count = 0
 
 
 class QuestionTarot(StatesGroup):
@@ -47,7 +48,8 @@ class FeedbackStates(StatesGroup):
 
 @dp.message(Command("static"), IsAdmin())
 async def static(message: Message):
-    await message.answer(get_static({"horoscope_call_count": horoscope_call_count, "tarot_call_count": tarot_call_count}))
+    await message.answer(get_static({"horoscope_call_count": horoscope_call_count, "tarot_call_count": tarot_call_count,
+                                     "quick_solution_call_count": quick_solution_call_count}))
 
 
 @dp.callback_query(F.data == "feedback")
@@ -209,6 +211,8 @@ async def horoscope_date(callback_query, state: FSMContext):
 
 @dp.callback_query(F.data == "quick_solution")
 async def quick_solution(callback_query):
+    global quick_solution_call_count
+    quick_solution_call_count += 1
     card = get_random_card()
     await clear_chat_messages(callback_query.message.chat.id, callback_query.message.message_id, bot)
     if card["position"]:
