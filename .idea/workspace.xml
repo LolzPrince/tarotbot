@@ -4,16 +4,25 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1603b9c7-453f-48da-9f91-37312ebb7584" name="Changes" comment="data now">
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+    <list default="true" id="1603b9c7-453f-48da-9f91-37312ebb7584" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/compatibility.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/compatibility.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/posting.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/themes.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/admin.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data.db" beforeDir="false" afterPath="$PROJECT_DIR$/data.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/filters.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/functions.py" beforeDir="false" afterPath="$PROJECT_DIR$/functions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/image_generator.py" beforeDir="false" afterPath="$PROJECT_DIR$/image_generator.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/keyboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/keyboard.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/messages.py" beforeDir="false" afterPath="$PROJECT_DIR$/messages.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/middleware.py" beforeDir="false" afterPath="$PROJECT_DIR$/middleware.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sqsnip.py" beforeDir="false" afterPath="$PROJECT_DIR$/sqsnip.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tarot.py" beforeDir="false" afterPath="$PROJECT_DIR$/tarot.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/test.py" beforeDir="false" afterPath="$PROJECT_DIR$/test.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user.py" beforeDir="false" afterPath="$PROJECT_DIR$/user.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -194,7 +203,39 @@
       <option name="project" value="LOCAL" />
       <updated>1736713694857</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="отзывы и рассылка, также фиксы в счетчиках для статистики">
+      <option name="closed" value="true" />
+      <created>1736967219024</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1736967219025</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Да нет и перевернутые карты">
+      <option name="closed" value="true" />
+      <created>1737224565545</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1737224565545</updated>
+    </task>
+    <task id="LOCAL-00009" summary="quick solution счетчик">
+      <option name="closed" value="true" />
+      <created>1737225022165</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1737225022165</updated>
+    </task>
+    <task id="LOCAL-00010" summary="quick solution счетчик">
+      <option name="closed" value="true" />
+      <created>1737225080704</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1737225080704</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="UnknownFeatures">
@@ -217,6 +258,9 @@
     <MESSAGE value="jobs" />
     <MESSAGE value="static now" />
     <MESSAGE value="data now" />
-    <option name="LAST_COMMIT_MESSAGE" value="data now" />
+    <MESSAGE value="отзывы и рассылка, также фиксы в счетчиках для статистики" />
+    <MESSAGE value="Да нет и перевернутые карты" />
+    <MESSAGE value="quick solution счетчик" />
+    <option name="LAST_COMMIT_MESSAGE" value="quick solution счетчик" />
   </component>
 </project>

@@ -96,5 +96,10 @@ class DataBase:
         self.sql.execute(f"UPDATE {self.table} SET {result[0]} WHERE {result[1]}")
         self.db.commit()
 
+    def delete(self, where: str | dict | list[dict]):
+        where_clause = select_elements(where, True)
+        self.sql.execute(f"DELETE FROM {self.table} WHERE {where_clause}")
+        self.db.commit()
+
     def close(self):
         self.db.close()

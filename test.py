@@ -1,4 +1,8 @@
 import asyncio
+import datetime
+import logging
+import time
+from multiprocessing import Process
 
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
@@ -10,20 +14,66 @@ from keyboard import *
 from aiogram.filters.state import State, StatesGroup, StateFilter
 from aiogram.fsm.context import FSMContext
 from image_generator import generate_tarot_image, rotate_image_180
-from tarot import get_card_layout, chatgpt, get_random_card
+from tarot import get_card_layout, chatgpt, get_random_card, day_card
 from functions import clear_chat_messages
 from horoscope import get_horoscope
+from compatibility import calculate_compatibility, validate_input
 from messages import *
-from admin import add_user, users_list, get_static, scheduler, ADMINS, CHATS
+from admin import add_user, users_list, get_static, ADMINS, CHATS, reset_limit, CHANNELS, delite_user
 from filters import IsAdmin, tarot_limit
+import os
+from dotenv import load_dotenv
 
-bot = Bot("7964631138:AAHwGIQ5Fy7ajr1nvFmZLfmnUP1pLNSh-7Y", default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+
+# Загружаем переменные окружения из файла .env
+load_dotenv()
+
+# Получаем режим работы из переменных окружения
+DEBUG = os.getenv('DEBUG', 'False').lower() in ('true', '1', 't')
+if DEBUG:
+    BOT_TOKEN = os.getenv('BOT_TOKEN_DEBUG')
+else:
+    BOT_TOKEN = os.getenv('BOT_TOKEN_PRODUCTION')
+
+bot = Bot(BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher()
 dp.message.filter(F.chat.type == "private")
 
 horoscope_call_count = 0
 tarot_call_count = 0
 quick_solution_call_count = 0
+compatibility_call_count = 0
+
+
+def clear_stat():
+    global horoscope_call_count, tarot_call_count, quick_solution_call_count, compatibility_call_count
+    horoscope_call_count = 0
+    tarot_call_count = 0
+    quick_solution_call_count = 0
+    compatibility_call_count = 0
+
+
+async def reset_limits():
+    reset_limit()
+    await bot.send_message(ADMINS[0], "Сброс лимитов выполнен.")
+    clear_stat()
+
+
+async def scheduler():
+    posting_time = ['09:00']
+
+    while True:
+        if datetime.datetime.now().strftime('%H:%M') in posting_time:
+            post = day_card()
+            await bot.send_photo(chat_id=CHANNELS[0], photo=FSInputFile("./cards/" + post['card']['card']['img']),
+                                 caption=post['reply'] + bot_piar_text, parse_mode="Markdown")
+        elif datetime.datetime.now().strftime('%H:%M') == '00:00':
+            await reset_limits()
+        await asyncio.sleep(60)
+
+
+def worker():
+    asyncio.run((scheduler()))
 
 
 class QuestionTarot(StatesGroup):
@@ -37,6 +87,11 @@ class Horoscope(StatesGroup):
     date = State()
 
 
+class Compatibility(StatesGroup):
+    man = State()
+    female = State()
+
+
 # Состояния для рассылки
 class MailingStates(StatesGroup):
     waiting_for_message = State()
@@ -46,10 +101,16 @@ class FeedbackStates(StatesGroup):
     waiting_for_feedback = State()
 
 
+class PostsThemeStates(StatesGroup):
+    waiting_for_theme = State()
+
+
 @dp.message(Command("static"), IsAdmin())
 async def static(message: Message):
-    await message.answer(get_static({"horoscope_call_count": horoscope_call_count, "tarot_call_count": tarot_call_count,
-                                     "quick_solution_call_count": quick_solution_call_count}))
+    await message.answer(get_static({"horoscope_call_count": horoscope_call_count,
+                                     "tarot_call_count": tarot_call_count,
+                                     "quick_solution_call_count": quick_solution_call_count,
+                                     "compatibility_call_count": compatibility_call_count}))
 
 
 @dp.callback_query(F.data == "feedback")
@@ -63,7 +124,7 @@ async def feedback(callback_query, state: FSMContext):
 async def send_mailing(message: Message, state: FSMContext):
     await state.clear()
     await bot.send_message(CHATS[0], f"Отзыв от {message.from_user.full_name}(@{message.from_user.username})")
-    await message.copy_to(CHATS[0])
+    await message.forward(CHATS[0])
     await clear_chat_messages(message.chat.id, message.message_id, bot, 2)
     await message.answer("Благодарим за ваш отзыв ☺️")
     await message.answer(menu_text, reply_markup=start_keyboard)
@@ -82,11 +143,31 @@ async def start_mailing(message: Message, state: FSMContext):
     await message.answer("Введите сообщение для рассылки:", reply_markup=stoper_keyboard)
 
 
+@dp.message(Command("clear_static"), IsAdmin())
+async def clear_static(message: Message):
+    clear_stat()
+    await message.answer("Статистика очищена.")
+
+
 @dp.callback_query(F.data == "stoper", IsAdmin())
 async def stop_mailing(callback_query, state: FSMContext):
     await state.clear()  # Завершить состояние
     await clear_chat_messages(callback_query.message.chat.id, callback_query.message.message_id, bot, 2)
-    await callback_query.answer("Рассылка отменена.")
+    await callback_query.answer("Действие отменено.")
+
+
+@dp.message(Command("/add_posts"), IsAdmin())
+async def posts_theme(message: Message, state: FSMContext):
+    await state.set_state(PostsThemeStates.waiting_for_theme)
+    await message.answer("Введите темы постов:", reply_markup=stoper_keyboard)
+
+
+@dp.message(PostsThemeStates.waiting_for_theme, IsAdmin())
+async def posts_theme(message: Message, state: FSMContext):
+    posts_themes = message.text.split("\n")
+
+    await message.answer("Посты добавлены", reply_markup=start_keyboard)
+    await state.clear()  # Завершить состояние
 
 
 @dp.message(MailingStates.waiting_for_message, IsAdmin())
@@ -95,16 +176,23 @@ async def send_mailing(message: Message, state: FSMContext):
 
     # Получаем список всех пользователей
     users = users_list()
-
+    errors = 0
     # Отправляем сообщения с учетом лимитов
     for user in users:
         try:
             await message.copy_to(user[0], reply_markup=message.reply_markup)
             await asyncio.sleep(0.2)  # Пауза между сообщениями (5 сообщений в секунду)
         except Exception as e:
-            print(f"Ошибка при отправке сообщения пользователю {user['chat_id']}: {e}")
+            print(f"Ошибка при отправке сообщения пользователю {user[0]}: {e}")
+            delite_user(user[0])
+            errors += 1
 
-    await message.reply("Рассылка завершена.")
+    await message.reply(f"Рассылка завершена. Сообщение не дошло до {errors} пользователей.")
+
+
+@dp.message(Command("help"), IsAdmin())
+async def help_admin(message: Message):
+    await message.answer(help_text, parse_mode="Markdown")
 
 
 @dp.message(Command("start"))
@@ -112,21 +200,34 @@ async def start(message: Message):
     await message.answer(menu_text, reply_markup=start_keyboard)
     if add_user(message.from_user.id, message.from_user.username, message.from_user.full_name):
         await bot.send_message(ADMINS[0],
-    f"🎉 Пользователь {message.from_user.username} ({message.from_user.full_name}) присоединился к боту")
+    f"🎉 Пользователь {message.from_user.full_name} (@{message.from_user.username}) присоединился к боту."
+         f"📎 Параметр: {'Неизвестный источник' if message.text.split()[-1] == '/start' else message.text.split()[-1]}")
+
+
+@dp.callback_query(F.data == "back_menu")
+async def start(callback_query):
+    await clear_chat_messages(callback_query.message.chat.id, callback_query.message.message_id, bot)
+    await callback_query.message.answer(menu_text, reply_markup=start_keyboard)
 
 
 @dp.callback_query(F.data == "taro")
 async def tarot(callback_query, state: FSMContext):
     global tarot_call_count
-    limit = await tarot_limit(callback_query.message.chat.id)
+    member = await bot.get_chat_member(chat_id=CHANNELS[0], user_id=callback_query.message.chat.id)
+    print(member)
+    limit = await tarot_limit(callback_query.message.chat.id, member.status != 'left')
     tarot_call_count += 1
-    if limit:
+    if limit == 1:
         await state.set_state(QuestionTarot.question)
         # Используем функцию очистки чата
         await clear_chat_messages(callback_query.message.chat.id, callback_query.message.message_id, bot)
         await callback_query.message.answer(question_text, reply_markup=ReplyKeyboardRemove())
+    elif limit == 0:
+        await clear_chat_messages(callback_query.message.chat.id, callback_query.message.message_id, bot)
+        await callback_query.message.answer(limit_text, reply_markup=back_keyboard)
     else:
-        await callback_query.message.answer(limit_text)
+        await clear_chat_messages(callback_query.message.chat.id, callback_query.message.message_id, bot)
+        await callback_query.message.answer(channel_text, reply_markup=back_keyboard)
 
 
 @dp.message(QuestionTarot.question)
@@ -168,7 +269,6 @@ async def open_card(callback_query, state: FSMContext):
 @dp.callback_query(StateFilter(QuestionTarot.interpretation), F.data == "interpretation")
 async def interpretation(callback_query, state: FSMContext):
     await callback_query.message.edit_caption(reply_markup=None)
-    print(123123123)
     await callback_query.message.answer(expectation_text)
     data = await state.get_data()
     deck = data.get('deck', [])
@@ -176,6 +276,10 @@ async def interpretation(callback_query, state: FSMContext):
     await bot.delete_message(callback_query.message.chat.id, callback_query.message.message_id + 1)
     await callback_query.message.answer(reply["reply"], parse_mode="Markdown")
     await callback_query.message.answer(menu_text, reply_markup=start_keyboard)
+    await bot.send_message(CHATS[1], f"{'*DEBUG MODE*' if DEBUG else 'PRODUCTION MODE'}\n"
+                                     f"Пользователь {callback_query.from_user.full_name}"
+                                     f" (@{callback_query.from_user.username}) задал вопрос:"
+                                     f" {data.get('question', '')}\nОтвет: {reply['reply']}", parse_mode="Markdown")
     await state.clear()
 
 
@@ -225,14 +329,54 @@ async def quick_solution(callback_query):
     await callback_query.message.answer(menu_text, reply_markup=start_keyboard)
 
 
-async def on_startup():
-    # Запускаем планировщик
-    await asyncio.create_task(scheduler())
+@dp.callback_query(F.data == "compatibility")
+async def compatibility(callback_query, state: FSMContext):
+    global compatibility_call_count
+    compatibility_call_count += 1
+    await clear_chat_messages(callback_query.message.chat.id, callback_query.message.message_id, bot)
+    await callback_query.message.answer(compatibility_1_text, reply_markup=stoper_keyboard)
+    await state.set_state(Compatibility.man)
+
+
+@dp.message(StateFilter(Compatibility.man))
+async def compatibility_name_1(message, state: FSMContext):
+    if validate_input(message.text):
+        await state.update_data(man=message.text)
+        await clear_chat_messages(message.chat.id, message.message_id, bot, 2)
+        await message.answer(compatibility_2_text, reply_markup=stoper_keyboard)
+        await state.set_state(Compatibility.female)
+    else:
+        await clear_chat_messages(message.chat.id, message.message_id, bot, 2)
+        await message.answer(invalid_input_1_text, reply_markup=stoper_keyboard)
+        return
+
+
+@dp.message(StateFilter(Compatibility.female))
+async def compatibility_name_2(message, state: FSMContext):
+    if validate_input(message.text):
+        await state.update_data(female=message.text)
+        await clear_chat_messages(message.chat.id, message.message_id, bot, 2)
+        data = await state.get_data()
+        man = data.get("man").split()
+        female = data.get("female").split()
+        await message.answer_photo(
+            photo=FSInputFile("compatibility.jpg"),
+            caption=calculate_compatibility(man[0], man[1], female[0], female[1]),
+            parse_mode="Markdown")
+        await message.answer(menu_text, reply_markup=start_keyboard)
+        await state.clear()
+    else:
+        await clear_chat_messages(message.chat.id, message.message_id, bot, 2)
+        await message.answer(invalid_input_2_text, reply_markup=stoper_keyboard)
+        return
 
 
 async def main():
-
-    await dp.start_polling(bot, on_startup=on_startup)
+    process = Process(target=worker)
+    process.start()
+    logging.basicConfig(level=logging.INFO)
+    await dp.start_polling(bot)
+    process.join()
 
 
 if __name__ == "__main__":

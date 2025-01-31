@@ -1,7 +1,7 @@
 import json
-
-import g4f
 from random import randint, random
+
+import requests
 
 from translate import translate_text
 
@@ -39,9 +39,6 @@ def get_card_layout():
 
 
 async def chatgpt(ask, card_layout):
-    temp = 1
-    top_p = 1
-
     # Подготовка текста промта с описаниями карт и вопросом пользователя
     cards_descriptions = [(f"{i + 1} card: '{card['card']['name']}'"
                            f"({card['position_name']})")
@@ -50,31 +47,44 @@ async def chatgpt(ask, card_layout):
     print(cards_descriptions)
 
     prompt = (
-        f"A visitor has come to you for a tarot reading regarding the question: '{translate_text(ask, 'en')}'.\n\n"
-        f"The reading consists of three cards with the following names:\n\n"
-        f"{cards_text}\n\n"
-        f"Please make a complete interpretation of the tarot card layout in accordance with the"
-        f" context and topic of the user's question, since you are a fortune teller."
-        "Don't forget to keep track of the position of the card, as it has a different meaning for inverted cards."
-        f"Respond directly to the visitor without speaking in the third person."
-        f"Do not ask questions or engage in dialogue; provide a clear and concise answer only."
-        f"Be careful with the names of the cards,"
-        f" better put them in quotation marks and write them in the nominative case."
-    )
+        f"""Посетитель пришел к вам за гаданием на Таро по вопросу: '{translate_text(ask, 'en')}'. 
 
-    # Получение финального ответа от модели
-    final_answer = await g4f.ChatCompletion.create_async(
-        model='gpt-3.5-turbo',  # Убедитесь, что используете правильную модель
-        messages=[{"role": "user", "content": prompt}],  # Отправляем только один промт
-        temperature=temp,
-        top_p=top_p
+Гадание состоит из трех карт со следующими названиями:
+
+{cards_text}
+
+Пожалуйста, сделайте полную интерпретацию расклада карт Таро в соответствии с контекстом и темой вопроса пользователя, так как вы являетесь гадалкой. Не забудьте учитывать позицию карты, так как она имеет другое значение для перевернутых карт. Ответьте прямо посетителю, не говоря от третьего лица. Не задавайте вопросов и не вступайте в диалог; предоставьте четкий и лаконичный ответ. Будьте внимательны к названиям карт, лучше поместите их в кавычки и напишите в именительном падеже.
+Названия карт и их положения должны быть на русском языке.
+"""
     )
+    url = "https://api.blackbox.ai/api/chat"
+    payload = json.dumps({
+        "messages": [
+            {
+                "content": prompt,
+                "role": "user"
+            }
+        ],
+        "model": "deepseek-ai/DeepSeek-V3",
+        "max_tokens": "1024"
+    })
+    headers = {
+        'Content-Type': 'application/json'
+    }
+
+    try:
+        # Получение финального ответа от модели
+        final_answer = requests.request("POST", url, headers=headers, data=payload)
+    except Exception as e:
+        print(f"Ошибка при получении ответа от ChatGPT: {e}")
+        return {'reply': "Произошла ошибка при получении ответа, приносим свои извинения."
+                         " Мы уже работаем над проблемой."}
 
     # Форматирование финального ответа для Telegram
     formatted_reply = (
         f"*Таро Расклад*\n\n"
         f"*Вопрос:* {ask}\n\n"
-        f"*Интерпретация:*\n{translate_text(final_answer, 'ru')}"
+        f"*Интерпретация:*\n{final_answer.text}"
     )
     # translate_text(final_answer, "ru")
 
@@ -82,3 +92,33 @@ async def chatgpt(ask, card_layout):
     return {
         'reply': formatted_reply
     }
+
+
+def day_card():
+    card = get_random_card()
+    prompt = f"Сегодняшняя карта дня: **{card['card']['name']}**.\n\n" \
+             f"Пожалуйста, напиши вдохновляющий и ободряющий текст для нашего телеграм-канала. " \
+             f"Опиши значение карты, её влияние на текущий день и дай напутствие пользователям. " \
+             f"Постарайся сделать текст эмоциональным и мотивирующим! Но текст должен быть не более 500 символов"
+    url = "https://api.blackbox.ai/api/chat"
+    payload = json.dumps({
+        "messages": [
+            {
+                "content": prompt,
+                "role": "user"
+            }
+        ],
+        "model": "deepseek-ai/DeepSeek-V3",
+        "max_tokens": "1024"
+    })
+    headers = {
+        'Content-Type': 'application/json'
+    }
+
+    try:
+        # Получение финального ответа от модели
+        final_answer = requests.request("POST", url, headers=headers, data=payload)
+    except Exception as e:
+        print(f"Ошибка при получении ответа от ChatGPT: {e}")
+        return {'reply': None}
+    return {'reply': final_answer.text, 'card': card}
